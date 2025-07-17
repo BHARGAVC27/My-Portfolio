@@ -72,6 +72,30 @@ export const projects: Project[] = [
     outcome: 'Successfully deployed a machine learning model in a web environment, providing real-time image analysis. This project highlights skills in both frontend development and the application of AI, particularly in handling model loading and inference within a modern web framework.',
     liveUrl: '#',
     repoUrl: '#'
+  },
+  {
+    id: 'project-7',
+    title: 'Headless CMS with Next.js',
+    description: 'A flexible and scalable Content Management System built with Next.js.',
+    longDescription: 'This project is a powerful Headless CMS built using Next.js, providing a modern alternative to traditional monolithic systems. It allows content creators to manage and deliver content seamlessly across different platforms and devices. The system features a clean and intuitive interface for content management and a robust API for content delivery.',
+    technologies: ['Next.js', 'React', 'TypeScript', 'GraphQL', 'PostgreSQL', 'Tailwind CSS'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'content management dashboard',
+    outcome: 'Developed a highly performant and scalable CMS that decouples content management from presentation. This project showcases expertise in building complex back-end systems, API design with GraphQL, and creating dynamic, data-driven front-ends with Next.js.',
+    liveUrl: '#',
+    repoUrl: '#'
+  },
+  {
+    id: 'project-8',
+    title: 'Next.js Job Portal',
+    description: 'A comprehensive job portal for connecting employers and job seekers.',
+    longDescription: 'A feature-rich job portal built with Next.js, connecting talent with opportunities. The platform allows employers to post job listings and manage applications, while job seekers can search for openings, apply for positions, and track their application status. It includes features like advanced search filters, user profiles, and an intuitive dashboard for both parties.',
+    technologies: ['Next.js', 'React', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'TypeScript'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'professional job search',
+    outcome: 'Built a full-featured job portal that demonstrates proficiency in creating complex, multi-user applications with Next.js. This project highlights skills in database management with Prisma, user authentication, and building interactive, responsive user interfaces for a two-sided marketplace.',
+    liveUrl: '#',
+    repoUrl: '#'
   }
 ];
 

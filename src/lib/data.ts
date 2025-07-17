@@ -57,7 +57,7 @@ export const education: Education[] = [
     institution: 'PES University',
     degree: 'Bachelors in Technology (CSE)',
     period: 'Aug 2023 - Present',
-    description: 'CGPA: 8.97 (Semester 3 SGPA: 9.29)'
+    description: 'CGPA: 9.10 (Semester 4 SGPA: 9.46)'
   },
   {
     id: 'edu-2',
@@ -80,14 +80,14 @@ export const achievements: Achievement[] = [
     id: 'ach-1',
     title: 'CNR Scholarship',
     issuer: 'PES University',
-    date: '2021-2023',
+    date: '2021-current',
     description: 'Awarded for academic merit, resulting in a 40% reduction in annual tuition fees for four consecutive semesters.'
   },
   {
     id: 'ach-2',
     title: 'First Prize, Design Thinking',
     issuer: 'College Bootstrap Initiative',
-    date: '2022',
+    date: '2021',
     description: 'Led a team to win first place in a university-wide design thinking competition for our innovative project concept.'
   },
 ];

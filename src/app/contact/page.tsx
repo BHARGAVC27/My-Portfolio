@@ -41,24 +41,12 @@ export default function ContactPage() {
             </div>
              <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                <Phone className="h-6 w-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-foreground">Phone</h3>
-                <p className="text-muted-foreground">Available for calls during business hours.</p>
-                <a href="tel:+1234567890" className="text-primary hover:underline">
-                  +1 (234) 567-890
-                </a>
-              </div>
-            </div>
-             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                 <MapPin className="h-6 w-6 text-primary" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Location</h3>
-                <p className="text-muted-foreground">Based in Tech City, USA.</p>
-                <p className="text-primary">Open to remote opportunities</p>
+                <p className="text-muted-foreground">Based in Bengaluru.</p>
+                <p className="text-primary">Open to any valuable opportunities</p>
               </div>
             </div>
           </div>

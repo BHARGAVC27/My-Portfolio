@@ -60,6 +60,18 @@ export const projects: Project[] = [
     liveUrl: '#',
     repoUrl: '#',
     imageHint: 'photo editing interface'
+  },
+  {
+    id: 'project-6',
+    title: 'Image Recognition App',
+    description: 'An AI-powered image recognition app using Next.js and TensorFlow.',
+    longDescription: 'This project showcases the integration of a TensorFlow machine learning model into a Next.js application. Users can upload an image, and the application will identify the objects within it, demonstrating a practical application of computer vision on the web.',
+    technologies: ['Next.js', 'TensorFlow.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    imageHint: 'abstract neural network',
+    outcome: 'Successfully deployed a machine learning model in a web environment, providing real-time image analysis. This project highlights skills in both frontend development and the application of AI, particularly in handling model loading and inference within a modern web framework.',
+    liveUrl: '#',
+    repoUrl: '#'
   }
 ];
 

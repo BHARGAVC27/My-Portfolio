@@ -18,10 +18,10 @@ export default function HomePage() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-6xl/none">
-                    Apex Portfolio
+                    C Bhargav
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    A dedicated and innovative student with a passion for developing solutions that make a difference. Exploring the intersection of technology and user-centric design.
+                    I am a third-year student with a strong academic record and a passion for building innovative projects. I thrive on solving complex problems and leveraging technology to create practical, real-world solutions.
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">

@@ -54,17 +54,24 @@ export const projects: Project[] = [
 export const education: Education[] = [
   {
     id: 'edu-1',
-    institution: 'University of Technology',
-    degree: 'Bachelor of Science in Computer Science',
-    period: '2020 - 2024',
-    description: 'Focused on software engineering, artificial intelligence, and data structures. Maintained a 3.9/4.0 GPA while actively participating in coding clubs and hackathons.'
+    institution: 'PES University',
+    degree: 'Bachelors in Technology (CSE)',
+    period: 'Aug 2023 - Present',
+    description: 'CGPA: 8.97 (Semester 3 SGPA: 9.29)'
   },
   {
     id: 'edu-2',
-    institution: 'Online Learning Consortium',
-    degree: 'Certificate in Full-Stack Web Development',
-    period: '2022',
-    description: 'Completed an intensive 6-month bootcamp covering the MERN stack (MongoDB, Express, React, Node.js), along with modern deployment and DevOps practices.'
+    institution: 'Narayana Junior Colleges',
+    degree: 'Intermediate Education (MPC)',
+    period: '2021 - 2023',
+    description: 'Academic Performance: 98.7%'
+  },
+  {
+    id: 'edu-3',
+    institution: 'LRG Vidyalayam',
+    degree: '10th SSC',
+    period: 'Completed 2021',
+    description: 'Academic Performance: 592/600'
   }
 ];
 

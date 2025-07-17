@@ -3,51 +3,39 @@ import type { Project, Education, Achievement } from './types';
 export const projects: Project[] = [
   {
     id: 'project-1',
-    title: 'AI-Powered Research Assistant',
-    description: 'A tool that leverages NLP to summarize academic papers and extract key findings.',
-    longDescription: 'The AI-Powered Research Assistant is a web application designed to accelerate literature reviews for students and researchers. By uploading a PDF or providing a URL to an academic paper, the tool uses a fine-tuned language model to generate concise summaries, identify key concepts, and extract methodologies and conclusions. This saves users hours of manual reading and helps in quickly assessing the relevance of a paper.',
-    technologies: ['Next.js', 'Python', 'Flask', 'Docker', 'Google Cloud', 'Tailwind CSS'],
+    title: 'Movie App',
+    description: 'A modern application for browsing and discovering movies.',
+    longDescription: 'A sleek and responsive application that allows users to browse, search, and view details about movies. It leverages an external API to fetch the latest movie data, including summaries, ratings, and cast information, providing a comprehensive cinematic experience.',
+    technologies: ['React', 'API', 'JavaScript', 'CSS'],
     imageUrl: 'https://placehold.co/600x400.png',
-    outcome: 'Successfully developed a fully functional prototype that reduced paper analysis time by an average of 60%. The project was presented at the university tech fair and received positive feedback for its practical application.',
+    outcome: 'Developed a user-friendly interface for movie enthusiasts to explore a vast library of films. This project sharpened skills in API integration, state management, and frontend development.',
     liveUrl: '#',
     repoUrl: '#',
-    imageHint: 'research paper'
+    imageHint: 'movie posters collage'
   },
   {
     id: 'project-2',
-    title: 'Campus Event Navigator',
-    description: 'A mobile-friendly web app to discover and RSVP to university events.',
-    longDescription: 'The Campus Event Navigator addresses the challenge of event discovery on a large university campus. It aggregates events from multiple university calendars and department websites into a single, searchable interface. Features include filtering by category, date, and organization, as well as an RSVP system that integrates with users\' personal calendars. The frontend is built with React and the backend with Node.js and a PostgreSQL database.',
-    technologies: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'Google Maps API'],
+    title: 'Full-Stack Property Renting Platform',
+    description: 'A full-stack property rental platform built with the MERN stack.',
+    longDescription: 'A complete property rental platform built with the MERN stack (MongoDB, Express, React, Node.js). It features user authentication, property listings, a booking system, and a responsive UI, allowing users to list and rent properties seamlessly.',
+    technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'JavaScript'],
     imageUrl: 'https://placehold.co/600x400.png',
-    outcome: 'The app was adopted by the student government as the official platform for campus-wide event promotion. It achieved over 2,000 active users within the first semester of launch.',
+    outcome: 'Created a fully functional, end-to-end rental marketplace. This project provided extensive experience in building and deploying full-stack applications, managing databases, and handling user authentication.',
     liveUrl: '#',
     repoUrl: '#',
-    imageHint: 'mobile app screen'
+    imageHint: 'modern apartment interior'
   },
   {
     id: 'project-3',
-    title: 'Data Visualization Dashboard',
-    description: 'A dashboard for visualizing and interacting with public census data.',
-    longDescription: 'This project involved creating an interactive dashboard to make U.S. census data more accessible and understandable to the general public. Using D3.js and React, the application presents demographic, economic, and social data through a series of charts, graphs, and maps. Users can filter data by state and county to explore trends and patterns over time.',
-    technologies: ['React', 'D3.js', 'pandas', 'API', 'Data Visualization'],
+    title: 'Expense Tracker MERN',
+    description: 'An application to track personal expenses, built with the MERN stack.',
+    longDescription: 'This application helps users track their daily and monthly expenses. Built using the MERN stack, it provides features for adding, categorizing, and visualizing spending habits to help manage personal finances effectively.',
+    technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'JavaScript'],
     imageUrl: 'https://placehold.co/600x400.png',
-    outcome: 'Created a powerful tool for data exploration that was featured in a data science blog. The project honed skills in frontend data visualization and handling large datasets efficiently.',
+    outcome: 'Successfully built a practical tool for financial management, demonstrating proficiency in CRUD operations and data visualization within a MERN architecture.',
     liveUrl: '#',
     repoUrl: '#',
-    imageHint: 'dashboard charts'
-  },
-  {
-    id: 'project-4',
-    title: 'Peer-to-Peer Tutoring Platform',
-    description: 'A platform connecting students for academic help and skill sharing.',
-    longDescription: 'This full-stack application facilitates a marketplace where students can offer or seek tutoring services. It includes user profiles, a search and filtering system for subjects, a scheduling module, and a secure messaging system. The platform aims to make academic support more accessible and affordable within the student community.',
-    technologies: ['Vue.js', 'Firebase', 'Firestore', 'Authentication', 'Cloud Functions'],
-    imageUrl: 'https://placehold.co/600x400.png',
-    outcome: 'Launched a beta version to the computer science department, facilitating over 50 tutoring sessions. The project provided deep experience in full-stack development and managing a live application with real users.',
-    liveUrl: '#',
-    repoUrl: '#',
-    imageHint: 'online learning'
+    imageHint: 'financial charts graphs'
   },
 ];
 

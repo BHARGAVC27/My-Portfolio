@@ -48,6 +48,18 @@ export const projects: Project[] = [
     liveUrl: '#',
     repoUrl: '#',
     imageHint: 'stock market dashboard'
+  },
+  {
+    id: 'project-5',
+    title: 'AI Background Remover',
+    description: 'A SaaS web app for removing backgrounds from images using AI.',
+    longDescription: 'A full-stack MERN application that functions as a SaaS platform. It leverages AI to automatically remove the background from user-uploaded images, providing a clean and professional result. This project demonstrates skills in building scalable web services and integrating AI models.',
+    technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'AI', 'SaaS'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    outcome: 'Successfully developed a functional SaaS application that integrates an AI model for background removal. This project involved building a robust backend, a user-friendly frontend, and handling image processing tasks.',
+    liveUrl: '#',
+    repoUrl: '#',
+    imageHint: 'photo editing interface'
   }
 ];
 

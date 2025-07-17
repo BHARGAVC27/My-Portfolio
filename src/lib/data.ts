@@ -78,23 +78,16 @@ export const education: Education[] = [
 export const achievements: Achievement[] = [
   {
     id: 'ach-1',
-    title: 'Dean\'s List',
-    issuer: 'University of Technology',
-    date: '2021, 2022, 2023',
-    description: 'Awarded for achieving academic excellence with a semester GPA of 3.8 or higher.'
+    title: 'CNR Scholarship',
+    issuer: 'PES University',
+    date: '2021-2023',
+    description: 'Awarded for academic merit, resulting in a 40% reduction in annual tuition fees for four consecutive semesters.'
   },
   {
     id: 'ach-2',
-    title: 'Innovation Scholarship',
-    issuer: 'Tech Innovators Foundation',
-    date: '2023',
-    description: 'A merit-based scholarship awarded for the proposal of the AI-Powered Research Assistant project, recognizing its potential impact on academic research.'
-  },
-  {
-    id: 'ach-3',
-    title: 'First Place, University Hackathon',
-    issuer: 'UT-Code',
+    title: 'First Prize, Design Thinking',
+    issuer: 'College Bootstrap Initiative',
     date: '2022',
-    description: 'Led a team of four to build a prototype for a campus sustainability app within a 24-hour period, winning first prize out of 30 teams.'
-  }
+    description: 'Led a team to win first place in a university-wide design thinking competition for our innovative project concept.'
+  },
 ];

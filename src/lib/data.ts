@@ -37,6 +37,18 @@ export const projects: Project[] = [
     repoUrl: '#',
     imageHint: 'financial charts graphs'
   },
+  {
+    id: 'project-4',
+    title: 'Growvault',
+    description: 'A comprehensive trading platform, inspired by Zerodha.',
+    longDescription: 'Growvault is a full-featured trading platform designed to simulate the experience of leading brokerage sites like Zerodha. It provides users with real-time stock data, portfolio management, and advanced charting tools to practice trading strategies without financial risk.',
+    technologies: ['React', 'Node.js', 'WebSocket', 'Tailwind CSS', 'TypeScript'],
+    imageUrl: 'https://placehold.co/600x400.png',
+    outcome: 'This project demonstrates advanced frontend development skills, real-time data handling with WebSockets, and a deep understanding of financial technology application architecture. It showcases the ability to build complex, data-intensive user interfaces.',
+    liveUrl: '#',
+    repoUrl: '#',
+    imageHint: 'stock market dashboard'
+  }
 ];
 
 export const education: Education[] = [

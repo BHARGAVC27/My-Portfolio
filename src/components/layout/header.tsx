@@ -20,11 +20,14 @@ export default function Header() {
   const pathname = usePathname();
   const [isSheetOpen, setSheetOpen] = useState(false);
   const [activeLink, setActiveLink] = useState('#about');
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const sections = navLinks.map(link => document.querySelector(link.href));
       const scrollPosition = window.scrollY + 150;
+      
+      setIsScrolled(window.scrollY > 10);
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i] as HTMLElement;
@@ -35,45 +38,44 @@ export default function Header() {
       }
     };
 
-    if (pathname === '/') {
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
-    }
-  }, [pathname]);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      const targetElement = document.querySelector(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      }
-      setActiveLink(href);
-      setSheetOpen(false);
+    e.preventDefault();
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: 'smooth' });
     }
+    setActiveLink(href);
+    setSheetOpen(false);
   };
 
   const NavLink = ({ href, label }: { href: string; label: string }) => {
-    const isActive = activeLink === href && pathname === '/';
+    const isActive = activeLink === href;
 
     return (
-      <a
+      <Link
         href={href}
         onClick={(e) => handleLinkClick(e, href)}
         className={cn(
-          'rounded-md px-3 py-2 text-sm font-medium transition-colors cursor-pointer',
+          'px-3 py-2 text-sm font-medium transition-colors',
           isActive
-            ? 'bg-primary/10 text-primary-foreground'
-            : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
+            ? 'text-primary'
+            : 'text-muted-foreground hover:text-primary'
         )}
       >
         {label}
-      </a>
+      </Link>
     );
   };
   
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className={cn(
+        "sticky top-0 z-50 w-full transition-all duration-300",
+        isScrolled ? "border-b border-border/40 bg-background/95 backdrop-blur-sm" : "bg-background/0"
+    )}>
       <div className="container flex h-16 items-center justify-between">
         <Logo />
         <nav className="hidden items-center space-x-2 md:flex">
@@ -94,21 +96,21 @@ export default function Header() {
                 <Logo />
                 <nav className="flex flex-col space-y-2">
                   {navLinks.map((link) => {
-                     const isActive = activeLink === link.href && pathname === '/';
+                     const isActive = activeLink === link.href;
                      return (
-                      <a
+                      <Link
                         key={link.href}
                         href={link.href}
                         onClick={(e) => handleLinkClick(e, link.href)}
                         className={cn(
-                          'rounded-md px-3 py-2 text-base font-medium transition-colors cursor-pointer',
+                          'rounded-md px-3 py-2 text-base font-medium transition-colors',
                           isActive
-                          ? 'bg-primary/10 text-primary-foreground'
-                          : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
+                          ? 'bg-secondary text-primary'
+                          : 'text-muted-foreground hover:bg-secondary'
                         )}
                       >
                         {link.label}
-                      </a>
+                      </Link>
                      )
                   })}
                 </nav>

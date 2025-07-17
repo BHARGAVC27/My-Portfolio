@@ -1,5 +1,5 @@
 import ContactForm from '@/components/contact-form';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 
 export const metadata = {
   title: 'Contact | Apex Portfolio',

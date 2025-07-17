@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowRight, Download, Mail, Phone, MapPin, GraduationCap, Award, Briefcase } from 'lucide-react';
+import { ArrowRight, Download, Mail, MapPin, GraduationCap, Award } from 'lucide-react';
 import { projects, education, achievements } from '@/lib/data';
 import ProjectCard from '@/components/project-card';
 import { type Project } from '@/lib/types';
@@ -147,18 +147,6 @@ export default function HomePage() {
                       <p className="text-muted-foreground">Direct line for all inquiries.</p>
                       <a href="mailto:hello@apexportfolio.com" className="font-medium text-primary hover:underline">
                         hello@apexportfolio.com
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                      <Phone className="h-6 w-6" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold">Phone</h3>
-                      <p className="text-muted-foreground">Available for calls during business hours.</p>
-                      <a href="tel:+1234567890" className="font-medium text-primary hover:underline">
-                        +1 (234) 567-890
                       </a>
                     </div>
                   </div>

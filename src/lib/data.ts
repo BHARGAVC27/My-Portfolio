@@ -11,7 +11,7 @@ export const projects: Project[] = [
     outcome: 'Successfully developed a fully functional prototype that reduced paper analysis time by an average of 60%. The project was presented at the university tech fair and received positive feedback for its practical application.',
     liveUrl: '#',
     repoUrl: '#',
-    "imageHint": "research paper"
+    imageHint: 'research paper'
   },
   {
     id: 'project-2',
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     outcome: 'The app was adopted by the student government as the official platform for campus-wide event promotion. It achieved over 2,000 active users within the first semester of launch.',
     liveUrl: '#',
     repoUrl: '#',
-    "imageHint": "mobile app screen"
+    imageHint: 'mobile app screen'
   },
   {
     id: 'project-3',
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     outcome: 'Created a powerful tool for data exploration that was featured in a data science blog. The project honed skills in frontend data visualization and handling large datasets efficiently.',
     liveUrl: '#',
     repoUrl: '#',
-    "imageHint": "dashboard charts"
+    imageHint: 'dashboard charts'
   },
   {
     id: 'project-4',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     outcome: 'Launched a beta version to the computer science department, facilitating over 50 tutoring sessions. The project provided deep experience in full-stack development and managing a live application with real users.',
     liveUrl: '#',
     repoUrl: '#',
-    "imageHint": "online learning"
+    imageHint: 'online learning'
   },
 ];
 

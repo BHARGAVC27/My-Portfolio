@@ -5,6 +5,7 @@ export interface Project {
   longDescription: string;
   technologies: string[];
   imageUrl: string;
+  imageHint: string;
   outcome: string;
   liveUrl?: string;
   repoUrl?: string;

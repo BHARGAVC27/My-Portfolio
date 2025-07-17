@@ -1,70 +1,122 @@
-import { education, achievements } from '@/lib/data';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { GraduationCap, Award } from 'lucide-react';
+'use client';
 
-export const metadata = {
-  title: 'Education & Achievements | Apex Portfolio',
-  description: 'Details of academic background, qualifications, scholarships, and awards.',
-};
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/ui/button';
+import { Menu } from 'lucide-react';
+import Logo from '@/components/logo';
+import { cn } from '@/lib/utils';
+import React, { useState, useEffect } from 'react';
 
-export default function EducationPage() {
+const navLinks = [
+  { href: '#about', label: 'About' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#education', label: 'Education' },
+  { href: '#contact', label: 'Contact' },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+  const [isSheetOpen, setSheetOpen] = useState(false);
+  const [activeLink, setActiveLink] = useState('#about');
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = navLinks.map(link => document.querySelector(link.href));
+      const scrollPosition = window.scrollY + 150;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i] as HTMLElement;
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveLink(navLinks[i].href);
+          break;
+        }
+      }
+    };
+
+    if (pathname === '/') {
+      window.addEventListener('scroll', handleScroll);
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+  }, [pathname]);
+
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const targetElement = document.querySelector(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+      setActiveLink(href);
+      setSheetOpen(false);
+    }
+  };
+
+  const NavLink = ({ href, label }: { href: string; label: string }) => {
+    const isActive = activeLink === href && pathname === '/';
+
+    return (
+      <a
+        href={href}
+        onClick={(e) => handleLinkClick(e, href)}
+        className={cn(
+          'rounded-md px-3 py-2 text-sm font-medium transition-colors cursor-pointer',
+          isActive
+            ? 'bg-primary/10 text-primary-foreground'
+            : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
+        )}
+      >
+        {label}
+      </a>
+    );
+  };
+  
   return (
-    <div className="bg-background">
-      <div className="container mx-auto px-4 py-16 sm:py-24">
-        <div className="text-center">
-          <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl">
-            Education & Achievements
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
-            My academic journey and the milestones I've achieved along the way.
-          </p>
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container flex h-16 items-center justify-between">
+        <Logo />
+        <nav className="hidden items-center space-x-2 md:flex">
+          {navLinks.map((link) => (
+            <NavLink key={link.href} {...link} />
+          ))}
+        </nav>
+        <div className="md:hidden">
+          <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right">
+              <div className="flex flex-col space-y-4 p-4">
+                <Logo />
+                <nav className="flex flex-col space-y-2">
+                  {navLinks.map((link) => {
+                     const isActive = activeLink === link.href && pathname === '/';
+                     return (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        onClick={(e) => handleLinkClick(e, link.href)}
+                        className={cn(
+                          'rounded-md px-3 py-2 text-base font-medium transition-colors cursor-pointer',
+                          isActive
+                          ? 'bg-primary/10 text-primary-foreground'
+                          : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
+                        )}
+                      >
+                        {link.label}
+                      </a>
+                     )
+                  })}
+                </nav>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
-
-        <section className="mt-12">
-          <h2 className="mb-8 flex items-center gap-3 text-center font-headline text-3xl font-semibold text-foreground md:text-left">
-            <GraduationCap className="h-8 w-8 text-primary" />
-            Academic History
-          </h2>
-          <div className="grid gap-8 md:grid-cols-1">
-            {education.map((edu) => (
-              <Card key={edu.id} className="transition-shadow duration-300 hover:shadow-lg">
-                <CardHeader>
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <CardTitle className="font-headline text-xl">{edu.institution}</CardTitle>
-                    <p className="text-sm text-muted-foreground">{edu.period}</p>
-                  </div>
-                  <CardDescription className="pt-1 text-base font-medium text-primary">{edu.degree}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{edu.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="mt-16">
-          <h2 className="mb-8 flex items-center gap-3 text-center font-headline text-3xl font-semibold text-foreground md:text-left">
-            <Award className="h-8 w-8 text-primary" />
-            Honors & Awards
-          </h2>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {achievements.map((ach) => (
-              <Card key={ach.id} className="transition-shadow duration-300 hover:shadow-lg">
-                <CardHeader>
-                  <CardTitle className="font-headline text-xl">{ach.title}</CardTitle>
-                  <CardDescription className="pt-1">
-                    {ach.issuer} - {ach.date}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{ach.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
       </div>
-    </div>
+    </header>
   );
 }

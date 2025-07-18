@@ -39,12 +39,12 @@ export default function HomePage() {
                 </div>
               </div>
                <Image
-                src="https://placehold.co/600x600.png"
+                src="https://firebasestudio.googleapis.com/v0/b/project-1707062492588.appspot.com/o/images%2F1bc13e71-419b-449e-b830-ec67a3a3036e?alt=media&token=e9f4a974-bc55-4e7a-97e3-0c466e3b567c"
                 alt="Student's Profile Picture"
                 width={600}
                 height={600}
                 className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-                data-ai-hint="professional headshot"
+                data-ai-hint="portrait man"
               />
             </div>
           </div>

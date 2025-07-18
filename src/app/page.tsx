@@ -39,7 +39,7 @@ export default function HomePage() {
                 </div>
               </div>
                <Image
-                src="https://placehold.co/600x600.png"
+                src="/images/my-image.jpg"
                 alt="Student's Profile Picture"
                 width={600}
                 height={600}

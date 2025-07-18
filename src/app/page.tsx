@@ -156,7 +156,7 @@ export default function HomePage() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold">Location</h3>
-                      <p className="text-muted-foreground">Based in Tech City, USA. Open to remote opportunities.</p>
+                      <p className="text-muted-foreground">Based in Bengaluru. Open to remote opportunities.</p>
                     </div>
                   </div>
                 </div>

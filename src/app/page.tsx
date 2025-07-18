@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ArrowRight, Download, Mail, MapPin, GraduationCap, Award } from 'lucide-react';
+import { ArrowRight, Download, Mail, MapPin, GraduationCap, Award, Github, Linkedin } from 'lucide-react';
 import { projects, education, achievements } from '@/lib/data';
 import ProjectCard from '@/components/project-card';
 import { type Project } from '@/lib/types';
@@ -37,6 +37,23 @@ export default function HomePage() {
                     </a>
                   </Button>
                 </div>
+                 <div className="mt-4 flex space-x-4">
+                  <Button asChild variant="outline" size="icon" className="rounded-full">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                      <Github className="h-5 w-5" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" size="icon" className="rounded-full">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                      <Linkedin className="h-5 w-5" />
+                    </a>
+                  </Button>
+                  <Button asChild variant="outline" size="icon" className="rounded-full">
+                    <a href="mailto:bhargave2005@gmail.com" aria-label="Email">
+                      <Mail className="h-5 w-5" />
+                    </a>
+                  </Button>
+                </div>
               </div>
                <Image
                 src="/images/my-image.jpg"
@@ -44,7 +61,7 @@ export default function HomePage() {
                 width={600}
                 height={600}
                 className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-                data-ai-hint="professional headshot"
+                data-ai-hint="portrait man"
               />
             </div>
           </div>

@@ -3,7 +3,7 @@ import ProjectCard from '@/components/project-card';
 import { type Project } from '@/lib/types';
 
 export const metadata = {
-  title: 'Projects | Apex Portfolio',
+  title: 'Projects | My Portfolio',
   description: 'A collection of academic and personal projects.',
 };
 

@@ -17,7 +17,7 @@ const fontHeadline = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Apex Portfolio',
+  title: 'My Portfolio',
   description: 'A portfolio for a student to showcase projects, education, and skills.',
 };
 

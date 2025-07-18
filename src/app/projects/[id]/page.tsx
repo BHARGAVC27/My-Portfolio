@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     };
   }
   return {
-    title: `${project.title} | Apex Portfolio`,
+    title: `${project.title} | My Portfolio`,
     description: project.description,
   };
 }

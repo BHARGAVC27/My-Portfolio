@@ -16,7 +16,7 @@ export default function Logo({ className }: LogoProps) {
       )}
     >
       <TerminalSquare className="h-6 w-6 text-primary transition-transform duration-300 group-hover:rotate-12" />
-      <span className="font-headline">Apex Portfolio</span>
+      <span className="font-headline">My Portfolio</span>
     </Link>
   );
 }

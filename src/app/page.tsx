@@ -145,8 +145,8 @@ export default function HomePage() {
                     <div>
                       <h3 className="text-xl font-bold">Email</h3>
                       <p className="text-muted-foreground">Direct line for all inquiries.</p>
-                      <a href="mailto:hello@apexportfolio.com" className="font-medium text-primary hover:underline">
-                        hello@apexportfolio.com
+                      <a href="mailto:bhargave2005@gmail.com" className="font-medium text-primary hover:underline">
+                        bhargave2005@gmail.com
                       </a>
                     </div>
                   </div>

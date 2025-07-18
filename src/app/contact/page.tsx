@@ -34,8 +34,8 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-lg font-semibold text-foreground">Email</h3>
                 <p className="text-muted-foreground">Direct line for all inquiries.</p>
-                <a href="mailto:hello@apexportfolio.com" className="text-primary hover:underline">
-                  hello@apexportfolio.com
+                <a href="mailto:bhargave2005@gmail.com" className="text-primary hover:underline">
+                  bhargave2005@gmail.com
                 </a>
               </div>
             </div>

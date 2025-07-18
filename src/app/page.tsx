@@ -39,12 +39,12 @@ export default function HomePage() {
                 </div>
                  <div className="mt-4 flex space-x-4">
                   <Button asChild variant="outline" size="icon" className="rounded-full">
-                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href="https://github.com/BHARGAVC27" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                       <Github className="h-5 w-5" />
                     </a>
                   </Button>
                   <Button asChild variant="outline" size="icon" className="rounded-full">
-                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <a href="https://www.linkedin.com/in/bhargavc05/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                       <Linkedin className="h-5 w-5" />
                     </a>
                   </Button>

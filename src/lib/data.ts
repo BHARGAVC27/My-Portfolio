@@ -7,10 +7,10 @@ export const projects: Project[] = [
     description: 'A modern application for browsing and discovering movies.',
     longDescription: 'A sleek and responsive application that allows users to browse, search, and view details about movies. It leverages an external API to fetch the latest movie data, including summaries, ratings, and cast information, providing a comprehensive cinematic experience.',
     technologies: ['React', 'API', 'JavaScript', 'CSS'],
-    imageUrl: '/images/place-holder.svg',
-    outcome: 'Developed a user-friendly interface for movie enthusiasts to explore a vast library of films. This project sharpened skills in API integration, state management, and frontend development.',
-    liveUrl: '#',
-    repoUrl: '#',
+    imageUrl: '/images/movie-app.png',
+    outcome: 'Developed a user-friendly interface for movie enthusiasts to explore a vast library of films, especially our proud TFI-ians. This project sharpened skills in API integration, state management, and frontend development.',
+    liveUrl: 'https://tfi-movie-app.vercel.app/',
+    repoUrl: 'https://github.com/BHARGAVC27/Movie-App',
     imageHint: 'movie posters collage'
   },
   {

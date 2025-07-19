@@ -54,7 +54,7 @@ export const projects: Project[] = [
     title: 'Image Background Remover',
     description: 'A SaaS web app for removing backgrounds from images using AI.',
     longDescription: 'A full-stack MERN application that functions as a SaaS platform. It leverages AI to automatically remove the background from user-uploaded images, providing a clean and professional result. This project demonstrates skills in building scalable web services and integrating AI models.',
-    technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'AI', 'SaaS'],
+    technologies: ['MongoDB', 'Express', 'React', 'Node.js','API', 'SaaS'],
     imageUrl: '/images/bg-erase.png',
     outcome: 'Successfully developed a functional SaaS application that integrates an AI model for background removal. This project involved building a robust backend, a user-friendly frontend, and handling image processing tasks.',
     liveUrl: 'https://bg-erase1.vercel.app/',

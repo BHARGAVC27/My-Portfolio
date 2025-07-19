@@ -57,7 +57,7 @@ export const projects: Project[] = [
     technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'AI', 'SaaS'],
     imageUrl: '/images/bg-erase.png',
     outcome: 'Successfully developed a functional SaaS application that integrates an AI model for background removal. This project involved building a robust backend, a user-friendly frontend, and handling image processing tasks.',
-    liveUrl: 'https://bgerase-liart.vercel.app/',
+    liveUrl: 'https://bg-erase1.vercel.app/',
     repoUrl: 'https://github.com/BHARGAVC27/Background-Removal-App',
     imageHint: 'photo editing interface'
   },

@@ -27,11 +27,11 @@ export const projects: Project[] = [
   },
   {
     id: 'project-3',
-    title: 'Expense Tracker MERN',
+    title: 'FinLog Expense Tracker',
     description: 'An application to track personal expenses, built with the MERN stack.',
     longDescription: 'This application helps users track their daily and monthly expenses. Built using the MERN stack, it provides features for adding, categorizing, and visualizing spending habits to help manage personal finances effectively.',
     technologies: ['MongoDB', 'Express', 'React', 'Node.js', 'JavaScript'],
-    imageUrl: '/images/place-holder.svg',
+    imageUrl: '/images/finlog.png',
     outcome: 'Successfully built a practical tool for financial management, demonstrating proficiency in CRUD operations and data visualization within a MERN architecture.',
     liveUrl: '#',
     repoUrl: '#',

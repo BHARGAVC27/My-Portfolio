@@ -126,13 +126,20 @@ export const education: Education[] = [
 export const achievements: Achievement[] = [
   {
     id: 'ach-1',
-    title: 'CNR Scholarship',
+    title: 'MRD Scholarship',
     issuer: 'PES University',
     date: '2021-current',
-    description: 'Awarded for academic merit, resulting in a 40% reduction in annual tuition fees for four consecutive semesters.'
+    description: 'Awarded for academic merit, resulting in a 50% reduction in annual tuition fees in fourth semester.'
   },
   {
     id: 'ach-2',
+    title: 'CNR Scholarship',
+    issuer: 'PES University',
+    date: '2021-current',
+    description: 'Awarded for academic merit, resulting in a 40% reduction in annual tuition fees for three consecutive semesters.'
+  },
+  {
+    id: 'ach-3',
     title: 'First Prize, Design Thinking',
     issuer: 'College Bootstrap Initiative',
     date: '2021',

@@ -3,12 +3,20 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ArrowRight, Download, Mail, MapPin, GraduationCap, Award, Github, Linkedin } from 'lucide-react';
-import { projects, education, achievements } from '@/lib/data';
+import { getAboutSettings, getAchievements, getEducation, getExperience, getProjects } from '@/lib/cms';
 import ProjectCard from '@/components/project-card';
 import { type Project } from '@/lib/types';
 import ContactForm from '@/components/contact-form';
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [projects, education, achievements, experience, about] = await Promise.all([
+    getProjects(),
+    getEducation(),
+    getAchievements(),
+    getExperience(),
+    getAboutSettings(),
+  ]);
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <main className="flex-1">
@@ -18,10 +26,10 @@ export default function HomePage() {
               <div className="flex flex-col justify-center space-y-4">
                 <div className="space-y-2">
                   <h1 className="font-headline text-4xl font-bold tracking-tighter text-foreground sm:text-5xl xl:text-6xl/none">
-                    C Bhargav
+                    {about.name}
                   </h1>
                   <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    I am a third-year student with a strong academic record and a passion for building innovative projects. I thrive on solving complex problems and leveraging technology to create practical, real-world solutions.
+                    {about.bio}
                   </p>
                 </div>
                 <div className="flex flex-col gap-2 min-[400px]:flex-row">
@@ -32,32 +40,32 @@ export default function HomePage() {
                     </Link>
                   </Button>
                   <Button asChild size="lg" variant="secondary">
-                     <a href="/resume.pdf" download>
+                     <a href={about.resumeUrl} download>
                       Download Resume <Download className="ml-2 h-5 w-5" />
                     </a>
                   </Button>
                 </div>
                  <div className="mt-4 flex space-x-4">
                   <Button asChild variant="outline" size="icon" className="rounded-full">
-                    <a href="https://github.com/BHARGAVC27" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <a href={about.githubUrl} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                       <Github className="h-5 w-5" />
                     </a>
                   </Button>
                   <Button asChild variant="outline" size="icon" className="rounded-full">
-                    <a href="https://www.linkedin.com/in/bhargavc05/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <a href={about.linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                       <Linkedin className="h-5 w-5" />
                     </a>
                   </Button>
                   <Button asChild variant="outline" size="icon" className="rounded-full">
-                    <a href="mailto:bhargave2005@gmail.com" aria-label="Email">
+                    <a href={`mailto:${about.email}`} aria-label="Email">
                       <Mail className="h-5 w-5" />
                     </a>
                   </Button>
                 </div>
               </div>
                <Image
-                src="/images/my-image.jpg"
-                alt="Student's Profile Picture"
+                src={about.profileImageUrl}
+                alt="Profile Picture"
                 width={600}
                 height={600}
                 className="mx-auto aspect-square overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
@@ -85,6 +93,41 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {experience.length > 0 && (
+          <section id="experience" className="w-full py-24 md:py-32">
+            <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
+              <div className="space-y-3">
+                <h2 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl">Experience</h2>
+                <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Roles and internships where I've put what I've learned into practice.
+                </p>
+              </div>
+              <div className="mx-auto w-full max-w-4xl pt-12">
+                <div className="grid gap-6">
+                  {experience.map((exp) => (
+                    <Card key={exp.id} className="text-left">
+                      <CardHeader>
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <CardTitle className="font-headline text-xl">{exp.role}</CardTitle>
+                            <CardDescription className="pt-1 text-base font-medium text-primary">
+                              {exp.company}
+                            </CardDescription>
+                          </div>
+                          <div className="text-right text-sm text-muted-foreground">{exp.period}</div>
+                        </div>
+                      </CardHeader>
+                      <CardContent>
+                        <p className="text-muted-foreground">{exp.description}</p>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="education" className="w-full py-24 md:py-32">
           <div className="container grid items-center justify-center gap-4 px-4 text-center md:px-6">
@@ -162,8 +205,8 @@ export default function HomePage() {
                     <div>
                       <h3 className="text-xl font-bold">Email</h3>
                       <p className="text-muted-foreground">Direct line for all inquiries.</p>
-                      <a href="mailto:bhargave2005@gmail.com" className="font-medium text-primary hover:underline">
-                        bhargave2005@gmail.com
+                      <a href={`mailto:${about.email}`} className="font-medium text-primary hover:underline">
+                        {about.email}
                       </a>
                     </div>
                   </div>

@@ -1,8 +1,9 @@
-import type { Project, Education, Achievement } from './types';
+import type { Project, Education, Achievement, Experience } from './types';
 
 export const projects: Project[] = [
   {
     id: 'project-1',
+    order: 0,
     title: 'Movie App',
     description: 'A modern application for browsing and discovering movies.',
     longDescription: 'A sleek and responsive application that allows users to browse, search, and view details about movies. It leverages an external API to fetch the latest movie data, including summaries, ratings, and cast information, providing a comprehensive cinematic experience.',
@@ -15,6 +16,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-2',
+    order: 1,
     title: 'Full-Stack Property Renting Platform',
     description: 'A full-stack property rental platform built with the MERN stack.',
     longDescription: 'A complete property rental platform built with the MERN stack (MongoDB, Express, React, Node.js). It features user authentication, property listings, a booking system, and a responsive UI, allowing users to list and rent properties seamlessly.',
@@ -27,6 +29,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-3',
+    order: 2,
     title: 'FinLog Expense Tracker',
     description: 'An application to track personal expenses, built with the MERN stack.',
     longDescription: 'This application helps users track their daily and monthly expenses. Built using the MERN stack, it provides features for adding, categorizing, and visualizing spending habits to help manage personal finances effectively.',
@@ -39,6 +42,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-4',
+    order: 3,
     title: 'Growvault',
     description: 'A comprehensive trading platform, inspired by Zerodha.',
     longDescription: 'Growvault is a full-featured trading platform designed to simulate the experience of leading brokerage sites like Zerodha. It provides users with real-time stock data, portfolio management, and advanced charting tools to practice trading strategies without financial risk.',
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-5',
+    order: 4,
     title: 'Image Background Remover',
     description: 'A SaaS web app for removing backgrounds from images using AI.',
     longDescription: 'A full-stack MERN application that functions as a SaaS platform. It leverages AI to automatically remove the background from user-uploaded images, providing a clean and professional result. This project demonstrates skills in building scalable web services and integrating AI models.',
@@ -63,6 +68,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-6',
+    order: 5,
     title: 'Image Recognition App',
     description: 'An AI-powered image recognition app using Next.js and TensorFlow.',
     longDescription: 'This project showcases the integration of a TensorFlow machine learning model into a Next.js application. Users can upload an image, and the application will identify the objects within it, demonstrating a practical application of computer vision on the web.',
@@ -75,6 +81,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-7',
+    order: 6,
     title: 'Headless CMS with Next.js',
     description: 'A flexible and scalable Content Management System built with Next.js.',
     longDescription: 'This project is a powerful Headless CMS built using Next.js, providing a modern alternative to traditional monolithic systems. It allows content creators to manage and deliver content seamlessly across different platforms and devices. The system features a clean and intuitive interface for content management and a robust API for content delivery.',
@@ -87,6 +94,7 @@ export const projects: Project[] = [
   },
   {
     id: 'project-8',
+    order: 7,
     title: 'Next.js Job Portal',
     description: 'A comprehensive job portal for connecting employers and job seekers.',
     longDescription: 'A feature-rich job portal built with Next.js, connecting talent with opportunities. The platform allows employers to post job listings and manage applications, while job seekers can search for openings, apply for positions, and track their application status. It includes features like advanced search filters, user profiles, and an intuitive dashboard for both parties.',
@@ -102,6 +110,7 @@ export const projects: Project[] = [
 export const education: Education[] = [
   {
     id: 'edu-1',
+    order: 0,
     institution: 'PES University',
     degree: 'Bachelors in Technology (CSE)',
     period: 'Aug 2023 - Present',
@@ -109,6 +118,7 @@ export const education: Education[] = [
   },
   {
     id: 'edu-2',
+    order: 1,
     institution: 'Narayana Junior Colleges',
     degree: 'Intermediate Education (MPC)',
     period: '2021 - 2023',
@@ -116,6 +126,7 @@ export const education: Education[] = [
   },
   {
     id: 'edu-3',
+    order: 2,
     institution: 'LRG Vidyalayam',
     degree: '10th SSC',
     period: 'Completed 2021',
@@ -126,6 +137,7 @@ export const education: Education[] = [
 export const achievements: Achievement[] = [
   {
     id: 'ach-1',
+    order: 0,
     title: 'MRD Scholarship',
     issuer: 'PES University',
     date: '2021-current',
@@ -133,6 +145,7 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'ach-2',
+    order: 1,
     title: 'CNR Scholarship',
     issuer: 'PES University',
     date: '2021-current',
@@ -140,9 +153,12 @@ export const achievements: Achievement[] = [
   },
   {
     id: 'ach-3',
+    order: 2,
     title: 'First Prize, Design Thinking',
     issuer: 'College Bootstrap Initiative',
     date: '2021',
     description: 'Led a team to win first place in a university-wide design thinking competition for our innovative project concept.'
   },
 ];
+
+export const experience: Experience[] = [];

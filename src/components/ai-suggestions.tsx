@@ -1,122 +1,67 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Loader2, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { suggestRelatedProjects } from '@/ai/flows/suggest-related-projects';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
-import Logo from '@/components/logo';
-import { cn } from '@/lib/utils';
-import React, { useState, useEffect } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
-const navLinks = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#education', label: 'Education' },
-  { href: '#contact', label: 'Contact' },
-];
+type AISuggestionsProps = {
+  projectDescription: string;
+};
 
-export default function Header() {
-  const pathname = usePathname();
-  const [isSheetOpen, setSheetOpen] = useState(false);
-  const [activeLink, setActiveLink] = useState('#about');
+export default function AISuggestions({ projectDescription }: AISuggestionsProps) {
+  const [loading, setLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = navLinks.map(link => document.querySelector(link.href));
-      const scrollPosition = window.scrollY + 150;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = sections[i] as HTMLElement;
-        if (section && section.offsetTop <= scrollPosition) {
-          setActiveLink(navLinks[i].href);
-          break;
-        }
-      }
-    };
-
-    if (pathname === '/') {
-      window.addEventListener('scroll', handleScroll);
-      return () => window.removeEventListener('scroll', handleScroll);
+  async function handleClick() {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await suggestRelatedProjects({ projectDescription });
+      setSuggestions(result.relatedProjects);
+    } catch {
+      setError('Could not load suggestions right now. Please try again.');
+    } finally {
+      setLoading(false);
     }
-  }, [pathname]);
+  }
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (pathname === '/') {
-      e.preventDefault();
-      const targetElement = document.querySelector(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      }
-      setActiveLink(href);
-      setSheetOpen(false);
-    }
-  };
-
-  const NavLink = ({ href, label }: { href: string; label: string }) => {
-    const isActive = activeLink === href && pathname === '/';
-
-    return (
-      <a
-        href={href}
-        onClick={(e) => handleLinkClick(e, href)}
-        className={cn(
-          'rounded-md px-3 py-2 text-sm font-medium transition-colors cursor-pointer',
-          isActive
-            ? 'bg-primary/10 text-primary-foreground'
-            : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
-        )}
-      >
-        {label}
-      </a>
-    );
-  };
-  
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
-        <Logo />
-        <nav className="hidden items-center space-x-2 md:flex">
-          {navLinks.map((link) => (
-            <NavLink key={link.href} {...link} />
-          ))}
-        </nav>
-        <div className="md:hidden">
-          <Sheet open={isSheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right">
-              <div className="flex flex-col space-y-4 p-4">
-                <Logo />
-                <nav className="flex flex-col space-y-2">
-                  {navLinks.map((link) => {
-                     const isActive = activeLink === link.href && pathname === '/';
-                     return (
-                      <a
-                        key={link.href}
-                        href={link.href}
-                        onClick={(e) => handleLinkClick(e, link.href)}
-                        className={cn(
-                          'rounded-md px-3 py-2 text-base font-medium transition-colors cursor-pointer',
-                          isActive
-                          ? 'bg-primary/10 text-primary-foreground'
-                          : 'text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground'
-                        )}
-                      >
-                        {link.label}
-                      </a>
-                     )
-                  })}
-                </nav>
-              </div>
-            </SheetContent>
-          </Sheet>
-        </div>
-      </div>
-    </header>
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 font-headline text-2xl">
+          <Sparkles className="h-5 w-5 text-primary" />
+          Related Projects
+        </CardTitle>
+        <CardDescription>
+          Use AI to surface other projects that would help you understand this one better.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        {!suggestions && (
+          <Button onClick={handleClick} disabled={loading} variant="outline">
+            {loading ? (
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            ) : (
+              <Sparkles className="mr-2 h-4 w-4" />
+            )}
+            {loading ? 'Thinking…' : 'Suggest Related Projects'}
+          </Button>
+        )}
+        {error && <p className="text-sm text-destructive">{error}</p>}
+        {suggestions && suggestions.length > 0 && (
+          <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+            {suggestions.map((suggestion, i) => (
+              <li key={i}>{suggestion}</li>
+            ))}
+          </ul>
+        )}
+        {suggestions && suggestions.length === 0 && (
+          <p className="text-sm text-muted-foreground">No related projects found.</p>
+        )}
+      </CardContent>
+    </Card>
   );
 }

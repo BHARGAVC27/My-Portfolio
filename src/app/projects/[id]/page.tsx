@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { projects } from '@/lib/data';
+import { getProject, getProjects } from '@/lib/cms';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Globe, Github } from 'lucide-react';
@@ -8,17 +8,21 @@ import Link from 'next/link';
 import AISuggestions from '@/components/ai-suggestions';
 
 type ProjectPageProps = {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 };
 
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
+  const projects = await getProjects();
   return projects.map((project) => ({
     id: project.id,
   }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps) {
-  const project = projects.find((p) => p.id === params.id);
+  const { id } = await params;
+  const project = await getProject(id);
   if (!project) {
     return {
       title: 'Project Not Found',
@@ -30,8 +34,9 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   };
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = projects.find((p) => p.id === params.id);
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { id } = await params;
+  const project = await getProject(id);
 
   if (!project) {
     notFound();

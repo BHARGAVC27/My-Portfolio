@@ -1,4 +1,4 @@
-import { projects } from '@/lib/data';
+import { getProjects } from '@/lib/cms';
 import ProjectCard from '@/components/project-card';
 import { type Project } from '@/lib/types';
 
@@ -7,7 +7,9 @@ export const metadata = {
   description: 'A collection of academic and personal projects.',
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <div className="bg-background">
       <div className="container mx-auto px-4 py-16 sm:py-24">
